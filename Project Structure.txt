@@ -1,0 +1,8 @@
+kampala-health-map/
+├── index.html
+├── styles/
+│   └── main.css
+├── js/
+│   └── app.js
+└── data/
+    └── health-centers.json

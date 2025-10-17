@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampala Health Centers | Medical Facilities Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>Kampala Health Map</span>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-map-marker-alt"></i> Health Facilities</h1>
+                <p>Find medical centers in Kampala District</p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search health centers...">
+                    <button id="searchBtn" class="search-button">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button id="locationBtn" class="action-btn location">
+                    <i class="fas fa-location-arrow"></i>
+                    My Location
+                </button>
+                <button id="resetBtn" class="action-btn reset">
+                    <i class="fas fa-sync-alt"></i>
+                    Reset View
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <i class="fas fa-hospital"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalFacilities">0</span>
+                        <span class="stat-label">Total Facilities</span>
+                    </div>
+                </div>
+                <div class="stat-card success">
+                    <i class="fas fa-ambulance"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="emergencyCount">0</span>
+                        <span class="stat-label">24/7 Emergency</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities List -->
+            <div class="facilities-container">
+                <div class="section-header">
+                    <h3>Medical Centers</h3>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All</button>
+                        <button class="filter-tab" data-filter="hospital">Hospitals</button>
+                        <button class="filter-tab" data-filter="clinic">Clinics</button>
+                        <button class="filter-tab" data-filter="health-center">Health Centers</button>
+                    </div>
+                </div>
+                <div id="facilitiesList" class="facilities-list">
+                    <!-- Facilities will be loaded here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <button class="control-btn zoom-in">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="control-btn zoom-out">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+            <div class="map-legend">
+                <h4>Facility Types</h4>
+                <div class="legend-item">
+                    <span class="legend-color hospital"></span>
+                    <span>Hospitals</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color clinic"></span>
+                    <span>Clinics</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color health-center"></span>
+                    <span>Health Centers</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="app-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> All Facilities</a></li>
+                    <li><a href="#"><i class="fas fa-ambulance"></i> Emergency Services</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> About This Map</a></li>
+                    <li><a href="#"><i class="fas fa-download"></i> Download Data</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Health Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-heartbeat"></i> Ministry of Health</a></li>
+                    <li><a href="#"><i class="fas fa-phone-alt"></i> Emergency Hotlines</a></li>
+                    <li><a href="#"><i class="fas fa-book-medical"></i> Health Guidelines</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <div class="footer-contact">
+                    <p><i class="fas fa-envelope"></i> health@kampala.go.ug</p>
+                    <p><i class="fas fa-phone"></i> +256-414-123-456</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kampala Capital City Authority</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Kampala Health Facilities Map. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading health facilities...</p>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

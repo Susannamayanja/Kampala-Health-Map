@@ -1,0 +1,60 @@
+
+## 6. One-Page Report (report.md)
+```markdown
+# Kampala Health Centers GIS Application - Project Report
+
+## Project Overview
+A modern, feature-rich GIS web application showcasing health facilities in Kampala District with an emphasis on user experience and responsive design.
+
+## Tools & Technologies
+- **Leaflet.js**: Interactive mapping library
+- **OpenStreetMap**: Base map tiles
+- **HTML5/CSS3/JavaScript**: Core web technologies
+- **Font Awesome**: Icons and UI elements
+- **Google Fonts**: Typography (Inter font family)
+- **GeoJSON**: Data storage format
+
+## Dataset Sources
+- **Primary**: OpenStreetMap for facility locations
+- **Secondary**: Uganda Ministry of Health records
+- **Manual Research**: Service details and contact information
+
+## Key Features Implemented
+✅ Interactive map with custom markers
+✅ 7+ health facilities with complete information
+✅ Advanced search functionality
+✅ Dark/Light theme system
+✅ Current location detection
+✅ Facility filtering by type
+✅ Real-time statistics dashboard
+✅ Responsive mobile design
+✅ Professional UI/UX design
+
+## Screenshots
+*(Include screenshots showing:)*
+1. Main dashboard with map and sidebar
+2. Health facility popup with details
+3. Mobile responsive view
+4. Dark theme implementation
+5. Search and filter functionality
+
+## Technical Highlights
+- Modern ES6+ JavaScript with class-based architecture
+- CSS Grid and Flexbox for responsive layouts
+- Custom Leaflet markers with facility-type colors
+- Async data loading with error handling
+- Smooth animations and transitions
+- Accessible design patterns
+
+## Live Demo
+**GitHub Pages:** `https://yourusername.github.io/kampala-health-map`
+
+## Future Enhancements
+- Directions and routing
+- Real-time availability updates
+- User reviews and ratings
+- Multilingual support
+- Advanced filtering options
+
+---
+*Developed as part of GIS Web Application Development Practical*
